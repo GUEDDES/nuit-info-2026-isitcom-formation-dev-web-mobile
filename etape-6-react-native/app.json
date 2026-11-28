@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Nuit de l'Info 2026 - Mobile IA & Offline",
+    "slug": "nuit-info-2026-mobile-ai-offline",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1b365d"
+      }
+    }
+  }
+}

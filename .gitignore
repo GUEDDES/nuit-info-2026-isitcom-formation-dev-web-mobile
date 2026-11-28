@@ -1,0 +1,34 @@
+# Dépendances
+node_modules/
+.pnp
+.pnp.js
+
+# Builds & caches
+dist/
+build/
+.expo/
+.tmp/
+
+# Environnement & secrets (NE JAMAIS COMMITTER LA CLÉ GEMINI !)
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sources LaTeX (exclues du dépôt Git — seul le PDF compilé est versionné)
+presentation/
+*.tex
+*.aux
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.synctex.gz
+
+# Système
+.DS_Store
+Thumbs.db
