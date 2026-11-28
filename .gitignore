@@ -18,7 +18,7 @@ build/
 *.log
 npm-debug.log*
 
-# Sources LaTeX (exclues du dépôt Git — seul le PDF compilé est versionné)
+# Sources LaTeX (seul le PDF compilé Formation_Nuit_Info_2026.pdf est versionné)
 presentation/
 *.tex
 *.aux

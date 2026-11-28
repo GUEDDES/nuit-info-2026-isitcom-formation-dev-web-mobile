@@ -1,65 +1,48 @@
-# Formation Développement Web, Hors Ligne, IA Gemini & Mobile — Nuit de l'Info 2026
+# Formation Développement Web & Mobile — Nuit de l'Info 2026 (ISITCOM)
 
-> **ISITCOM Sousse** — Dr. Abdelweheb Gueddes  
-> Atelier pratique **100 % Frontend & Mobile (sans backend à installer)** : React + Vite, Stockage local & Mode Hors Ligne (`localStorage`), API **Google Gemini** avec **Axios**, et Application Mobile **React Native + Expo Go** (`AsyncStorage`).
+**Formateur :** Dr. Abdelweheb Gueddes — ISITCOM Sousse  
+**Support de présentation (PDF) :** [Formation_Nuit_Info_2026.pdf](./Formation_Nuit_Info_2026.pdf)
 
-📄 **Support de présentation (PDF)** : [`Formation_Nuit_Info_2026.pdf`](./Formation_Nuit_Info_2026.pdf)
-
----
-
-## 📁 Organisation du dépôt
-
-| Dossier / Fichier | Rôle |
-| --- | --- |
-| [`Formation_Nuit_Info_2026.pdf`](./Formation_Nuit_Info_2026.pdf) | Diapositives complètes de la formation (17 slides pas à pas) |
-| [`starter/`](./starter/) | **Projet de départ à compléter en direct** : CSS complet (`index.css`, `App.css`) + arborescence + fichiers squelettes avec `// TODO` |
-| [`etape-1-ui-statique/`](./etape-1-ui-statique/) | Correction Étape 1 : Interface statique React + Vite (`.map()` et `key`) |
-| [`etape-2-usestate-formulaire/`](./etape-2-usestate-formulaire/) | Correction Étape 2 : État local (`useState`) et formulaire contrôlé |
-| [`etape-3-composants-props/`](./etape-3-composants-props/) | Correction Étape 3 : Composants réutilisables (`TaskForm`, `TaskItem`) & Props |
-| [`etape-4-offline-localstorage/`](./etape-4-offline-localstorage/) | Correction Étape 4 : Stockage local (`localStorage`) & détection hors ligne |
-| [`etape-5-ia-gemini/`](./etape-5-ia-gemini/) | Correction Étape 5 : Assistant IA Google Gemini (Axios) + Mode Hors Ligne |
-| [`etape-6-react-native/`](./etape-6-react-native/) | Correction Étape 6 : Application Mobile Expo (`AsyncStorage` + API Gemini) |
-
-> **Astuce atelier** : Travaillez dans le dossier `starter/` de l'Étape 1 à l'Étape 5. En cas de blocage en salle, basculez directement dans le dossier `etape-X-.../` correspondant pour reprendre immédiatement avec une base propre.
+> Atelier pratique **100 % sans backend** (zéro serveur à installer) pour bâtir de A à Z un gestionnaire de tâches **Web (React + Vite)** et **Mobile (React Native + Expo)** avec :
+> - **Stockage local & mode hors ligne** (`localStorage` sur Web, `AsyncStorage` sur Mobile) ;
+> - **Consommation d'une API d'IA (Google Gemini)** avec **Axios** et test préalable sur **Postman**.
 
 ---
 
-## ✅ Prérequis
+## Prérequis
 
-1. **Node.js 18+** (`node -v`) et **npm** (`npm -v`)
-2. **VS Code** (ou votre éditeur préféré)
-3. **Postman** (pour tester rapidement l'API Google Gemini à l'Étape 5)
-4. Une clé API gratuite **Google AI Studio** : [https://aistudio.google.com/apikey](https://aistudio.google.com/apikey) *(un mode démo intégré fonctionne même sans clé)*
-5. L'application **Expo Go** sur votre smartphone (Android / iOS) pour l'Étape 6
+| Outil | Rôle | Vérification |
+| :--- | :--- | :--- |
+| **Node.js 20+ (LTS)** | Exécuter Vite, React et Expo | `node -v` et `npm -v` |
+| **VS Code** | Éditeur de code | [code.visualstudio.com](https://code.visualstudio.com) |
+| **Postman** | Tester l'API Google Gemini avant de coder | [postman.com](https://www.postman.com/downloads/) |
+| **Clé API Google Gemini (gratuite)** | Appeler le modèle `gemini-4-hydrogen` | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| **Expo Go** (sur smartphone) | Lancer l'app mobile en scannant le QR Code | Google Play / App Store |
+
+> **Astuce en salle :** Si vous n'avez pas encore de clé API Gemini, l'Étape 5 et l'Étape 6 incluent un **mode démo automatique** pour tester toute l'interface sans blocage.
 
 ---
 
-## 🚀 Démarrage avec le projet `starter/` (Recommandé)
-
-Le dossier `starter/` contient déjà la configuration Vite + React + Axios, **tout le CSS final** (`src/index.css` et `src/App.css`) et les fichiers vides annotés `// TODO` prêts à être remplis :
+## Organisation du dépôt
 
 ```text
-starter/
-├── .env.example
-├── index.html
-├── package.json
-├── vite.config.js
-└── src/
-    ├── main.jsx
-    ├── index.css                  # CSS complet fourni
-    ├── App.css                    # CSS complet fourni (étapes 1 à 5)
-    ├── App.jsx                    # À compléter (Étapes 1 → 5)
-    ├── storage.js                 # À compléter (Étape 4)
-    ├── useOnlineStatus.js         # À compléter (Étape 4)
-    ├── gemini.js                  # À compléter (Étape 5)
-    └── components/
-        ├── TaskForm.jsx           # À compléter (Étape 3)
-        ├── TaskItem.jsx           # À compléter (Étape 3)
-        ├── OfflineBanner.jsx      # À compléter (Étape 4)
-        └── AiAssistant.jsx        # À compléter (Étape 5)
+nuit-info-2026-isitcom-formation-dev-web-mobile/
+├── Formation_Nuit_Info_2026.pdf      # Diaporama complet de la formation (17 slides)
+├── README.md                         # Guide pas-à-pas (commandes + code exact)
+├── starter/                          # PROJET DE DÉPART (CSS complet + fichiers TODO à compléter)
+├── etape-1-ui-statique/              # Corrigé Étape 1 : Interface statique React & Vite
+├── etape-2-usestate-formulaire/      # Corrigé Étape 2 : État (useState) & Formulaire
+├── etape-3-composants-props/         # Corrigé Étape 3 : Composants (TaskForm, TaskItem) & Props
+├── etape-4-offline-localstorage/     # Corrigé Étape 4 : Stockage localStorage & Mode Hors Ligne
+├── etape-5-ia-gemini/                # Corrigé Étape 5 : API IA Google Gemini avec Axios
+└── etape-6-react-native/             # Corrigé Étape 6 : Application Mobile Expo (AsyncStorage + Gemini)
 ```
 
-### Commandes de lancement du `starter/`
+---
+
+## Démarrage rapide avec le projet `starter/`
+
+Le dossier [`starter/`](./starter/) contient déjà **tout le CSS complet** (`src/index.css` et `src/App.css`) ainsi que l'arborescence des fichiers squelettes avec des repères `// TODO` pour suivre la formation en direct :
 
 ```bash
 git clone https://github.com/GUEDDES/nuit-info-2026-isitcom-formation-dev-web-mobile.git
@@ -68,39 +51,35 @@ npm install
 npm run dev
 ```
 
-Ouvrez ensuite **`http://localhost:5173`** dans votre navigateur.
-
-<details>
-<summary>Alternative : créer le projet Vite depuis zéro (sans utiliser <code>starter/</code>)</summary>
-
-```bash
-npm create vite@latest mon-projet-nuit-info -- --template react
-cd mon-projet-nuit-info
-npm install
-npm install axios
-npm run dev
-```
-
-Puis copiez `starter/src/index.css` et `starter/src/App.css` dans votre dossier `src/` pour récupérer le design complet.
-
-</details>
+Ouvrez ensuite `http://localhost:5173` dans votre navigateur.  
+*(En cas de blocage à une étape, vous pouvez basculer directement dans le dossier corrigé `etape-X/` correspondant et lancer `npm install && npm run dev`.)*
 
 ---
 
-## 🧩 Étape 1 — Interface statique avec React & Vite
+## Parcours pas-à-pas : Commandes & Code exact à insérer
 
-**Dossier correction** : [`etape-1-ui-statique/`](./etape-1-ui-statique/)
+### Étape 1 — Interface statique React & Vite
 
-### Commandes
-- Si vous codez dans **`starter/`**, laissez `npm run dev` ouvert et modifiez `starter/src/App.jsx`.
-- Pour lancer directement la version corrigée :
-```bash
-cd etape-1-ui-statique
-npm install
-npm run dev
-```
+**Objectif :** Afficher une liste statique de tâches avec `.map()` et la propriété `key`.
 
-### Code à insérer dans `src/App.jsx`
+#### Commandes
+
+- **Option A — Continuer dans `starter/`** *(déjà lancé sur `http://localhost:5173`)* : modifiez directement `starter/src/App.jsx`.
+- **Option B — Créer un projet neuf depuis zéro :**
+  ```bash
+  npm create vite@latest mon-app -- --template react
+  cd mon-app
+  npm install
+  npm run dev
+  ```
+- **Option C — Lancer directement le corrigé :**
+  ```bash
+  cd etape-1-ui-statique
+  npm install
+  npm run dev
+  ```
+
+#### Code à insérer dans `src/App.jsx`
 
 ```jsx
 import './App.css';
@@ -134,23 +113,23 @@ function App() {
 export default App;
 ```
 
-**Résultat vérifié** : 3 tâches stylisées s'affichent sur `http://localhost:5173` avec leurs badges (`Web`, `Offline`, `IA`) et la première ligne barrée.
+**Résultat attendu :** Les 3 tâches s'affichent avec leurs badges (`Web`, `Offline`, `IA`) ; la première apparaît barrée en vert.
 
 ---
 
-## ✍️ Étape 2 — État local (`useState`) & Formulaire
+### Étape 2 — État local (`useState`) & Formulaire
 
-**Dossier correction** : [`etape-2-usestate-formulaire/`](./etape-2-usestate-formulaire/)
+**Objectif :** Rendre la liste dynamique (ajouter, cocher/décocher, supprimer) grâce à `useState`.
 
-### Commandes
-- Continuez dans `starter/` ou lancez la correction :
+#### Commandes (corrigé optionnel)
+
 ```bash
 cd etape-2-usestate-formulaire
 npm install
 npm run dev
 ```
 
-### Code à insérer dans `src/App.jsx`
+#### Code à insérer dans `src/App.jsx`
 
 ```jsx
 import { useState } from 'react';
@@ -248,23 +227,23 @@ function App() {
 export default App;
 ```
 
-**Test rapide** : Ajoutez une tâche, cochez-la, puis appuyez sur `F5` — elle disparaît car `useState` vit uniquement en RAM. Nous allons résoudre cela à l'Étape 4 !
+**Observation importante :** Ajoutez une tâche puis appuyez sur **F5** — elle disparaît ! C'est exactement ce que l'Étape 4 va résoudre.
 
 ---
 
-## 🧱 Étape 3 — Composants réutilisables & Props
+### Étape 3 — Découpage en Composants & Props
 
-**Dossier correction** : [`etape-3-composants-props/`](./etape-3-composants-props/)
+**Objectif :** Séparer le formulaire (`TaskForm.jsx`) et chaque ligne (`TaskItem.jsx`) dans `src/components/`.
 
-### Commandes
-- Continuez dans `starter/` ou lancez la correction :
+#### Commandes (corrigé optionnel)
+
 ```bash
 cd etape-3-composants-props
 npm install
 npm run dev
 ```
 
-### 1. Code à insérer dans `src/components/TaskForm.jsx`
+#### 1. Code à insérer dans `src/components/TaskForm.jsx`
 
 ```jsx
 import { useState } from 'react';
@@ -308,7 +287,7 @@ export function TaskForm({ onAddTask }) {
 }
 ```
 
-### 2. Code à insérer dans `src/components/TaskItem.jsx`
+#### 2. Code à insérer dans `src/components/TaskItem.jsx`
 
 ```jsx
 export function TaskItem({ task, onToggle, onDelete, isHighlighted = false }) {
@@ -342,7 +321,7 @@ export function TaskItem({ task, onToggle, onDelete, isHighlighted = false }) {
 }
 ```
 
-### 3. Code à insérer dans `src/App.jsx`
+#### 3. Code à insérer dans `src/App.jsx`
 
 ```jsx
 import { useState } from 'react';
@@ -408,21 +387,21 @@ export default App;
 
 ---
 
-## 💾 Étape 4 — Stockage Local (`localStorage`) & Mode Hors Ligne
+### Étape 4 — Stockage local (`localStorage`) & Mode Hors Ligne
 
-**Dossier correction** : [`etape-4-offline-localstorage/`](./etape-4-offline-localstorage/)
+**Objectif :** Sauvegarder automatiquement les tâches dans `localStorage` et afficher un bandeau en temps réel lors d'une coupure Internet (`navigator.onLine`).
 
-### Commandes
-- Continuez dans `starter/` ou lancez la correction :
+#### Commandes (corrigé optionnel)
+
 ```bash
 cd etape-4-offline-localstorage
 npm install
 npm run dev
 ```
 
-### 1. Code à insérer dans `src/storage.js`
+#### 1. Code à insérer dans `src/storage.js`
 
-```javascript
+```js
 const STORAGE_KEY = 'nuit_info_tasks';
 
 const DEFAULT_TASKS = [
@@ -446,9 +425,9 @@ export function saveTasks(tasks) {
 }
 ```
 
-### 2. Code à insérer dans `src/useOnlineStatus.js`
+#### 2. Code à insérer dans `src/useOnlineStatus.js`
 
-```javascript
+```js
 import { useState, useEffect } from 'react';
 
 export function useOnlineStatus() {
@@ -475,7 +454,7 @@ export function useOnlineStatus() {
 }
 ```
 
-### 3. Code à insérer dans `src/components/OfflineBanner.jsx`
+#### 3. Code à insérer dans `src/components/OfflineBanner.jsx`
 
 ```jsx
 export function OfflineBanner({ isOnline }) {
@@ -495,7 +474,7 @@ export function OfflineBanner({ isOnline }) {
 }
 ```
 
-### 4. Code à insérer dans `src/App.jsx`
+#### 4. Code à insérer dans `src/App.jsx`
 
 ```jsx
 import { useState, useEffect } from 'react';
@@ -576,68 +555,60 @@ function App() {
 export default App;
 ```
 
-### 🧪 Test Hors Ligne (Chrome DevTools)
-1. Appuyez sur `F12` → onglet **Network** → changez *No throttling* en **Offline**.
-2. Le bandeau passe instantanément en ambre : **Mode Hors Ligne actif**.
-3. Ajoutez une tâche, cochez-en une autre, puis appuyez sur **`F5`** : **toutes vos données sont conservées !**
-4. Ouvrez **Application → Local Storage → `http://localhost:5173`** pour observer la clé `nuit_info_tasks`.
+#### Test Hors Ligne (Chrome DevTools)
+
+1. Ouvrez DevTools (`F12`) → onglet **Network** → passez de *No throttling* à **Offline**.
+2. Vérifiez que le bandeau passe en ambre (**Mode Hors Ligne actif**).
+3. Ajoutez une tâche, cochez-en une autre, puis appuyez sur **F5** : **toutes vos tâches restent enregistrées**.
+4. Inspectez **Application → Local Storage** pour voir la clé `nuit_info_tasks`.
 
 ---
 
-## ✨ Étape 5 — Consommer l'API IA Google Gemini avec Axios
+### Étape 5 — Consommer l'API IA Google Gemini avec Axios
 
-**Dossier correction** : [`etape-5-ia-gemini/`](./etape-5-ia-gemini/)
+**Objectif :** Tester l'API Google Gemini dans **Postman**, puis connecter un assistant IA directement depuis React avec **Axios** (modèle `gemini-4-hydrogen`, sortie JSON structurée).
 
-### Commandes (configuration de la clé API Gemini)
+#### 1. Tester l'API Gemini dans Postman (avant de coder)
 
-```bash
-# Si vous êtes dans starter/ (axios est déjà installé dans package.json) :
-# Sinon exécutez d'abord : npm install axios
-
-# macOS / Linux / Git Bash :
-cp .env.example .env
-
-# Windows (CMD / PowerShell) :
-copy .env.example .env
-```
-
-Ouvrez le fichier `.env` et collez votre clé gratuite récupérée sur [https://aistudio.google.com/apikey](https://aistudio.google.com/apikey) :
-
-```env
-VITE_GEMINI_API_KEY=votre_cle_api_google_ai_studio
-```
-
-Puis redémarrez Vite (`Ctrl + C` puis `npm run dev`).
-> **Note** : Si vous laissez `.env` vide, un **mode démo** intégré répond automatiquement pour que personne ne soit bloqué en salle.
-
-Pour lancer directement la version corrigée :
-```bash
-cd etape-5-ia-gemini
-npm install
-cp .env.example .env
-npm run dev
-```
-
-### 🧪 Tester l'API Google Gemini avec Postman (avant de coder)
-1. Créez une nouvelle requête **POST** vers :
+1. Créez une clé gratuite sur [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
+2. Dans **Postman**, créez une requête **POST** vers :
    ```text
    https://generativelanguage.googleapis.com/v1/interactions
    ```
-2. Dans l'onglet **Headers**, ajoutez :
-   - `x-goog-api-key` : `VOTRE_CLE_GEMINI`
+3. Onglet **Headers** :
+   - `x-goog-api-key` : `VOTRE_CLE_API_GEMINI`
    - `Content-Type` : `application/json`
-3. Dans l'onglet **Body → raw → JSON**, collez :
+4. Onglet **Body → raw → JSON** :
    ```json
    {
      "model": "gemini-4-hydrogen",
-     "input": "Donne 3 tâches courtes pour préparer la Nuit de l Info"
+     "input": "Donne 3 tâches courtes pour préparer la Nuit de l'Info"
    }
    ```
-4. Cliquez sur **Send** → statut **200 OK** et réponse JSON générée par Gemini dans `steps` (`type: "model_output"`).
+5. Cliquez sur **Send** → vérifiez le statut **200 OK** et le champ `steps[].content[0].text`.
 
-### 1. Code à insérer dans `src/gemini.js`
+#### 2. Commandes d'installation et configuration `.env`
 
-```javascript
+- **Dans `starter/`** *(Axios est déjà dans `package.json`, sinon lancez `npm install axios`)* :
+  ```bash
+  cp .env.example .env
+  ```
+- **Ou pour lancer directement le corrigé :**
+  ```bash
+  cd etape-5-ia-gemini
+  npm install
+  cp .env.example .env
+  npm run dev
+  ```
+- Ouvrez `.env` et collez votre clé :
+  ```env
+  VITE_GEMINI_API_KEY=AIzaSy_votre_cle_ici
+  ```
+  > Redémarrez `npm run dev` après avoir modifié `.env`. Ne committez jamais `.env` sur Git (déjà ignoré dans `.gitignore`).
+
+#### 3. Code à insérer dans `src/gemini.js`
+
+```js
 import axios from 'axios';
 
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1/interactions';
@@ -757,7 +728,7 @@ export async function prioritizeTasksWithGemini(tasks) {
 }
 ```
 
-### 2. Code à insérer dans `src/components/AiAssistant.jsx`
+#### 4. Code à insérer dans `src/components/AiAssistant.jsx`
 
 ```jsx
 import { useState } from 'react';
@@ -870,7 +841,7 @@ export function AiAssistant({ tasks, onAddTask, onPriorityResult, disabled }) {
 }
 ```
 
-### 3. Code à insérer dans `src/App.jsx`
+#### 5. Code à insérer dans `src/App.jsx`
 
 ```jsx
 import { useState, useEffect } from 'react';
@@ -984,38 +955,33 @@ export default App;
 
 ---
 
-## 📱 Étape 6 — Application Mobile Expo (`AsyncStorage` + API Gemini)
+### Étape 6 — Application Mobile React Native & Expo (`AsyncStorage` + Gemini)
 
-**Dossier correction** : [`etape-6-react-native/`](./etape-6-react-native/)
+**Objectif :** Porter l'application sur Android et iOS avec **Expo Go** : `<div>` devient `<View>`, `<p>` devient `<Text>`, `localStorage` devient **`AsyncStorage`**, et le code **Axios + Gemini** reste identique !
 
-### Commandes (lancer le projet mobile prêt à l'emploi)
+#### Commandes
 
-```bash
-cd etape-6-react-native
-npm install
-cp .env.example .env    # sous Windows CMD/PowerShell : copy .env.example .env
-# (Optionnel) Ajoutez EXPO_PUBLIC_GEMINI_API_KEY=votre_cle dans .env
-npx expo start --tunnel
-```
+- **Option A — Créer un projet Expo neuf depuis zéro :**
+  ```bash
+  npx create-expo-app@latest mon-app-mobile --template blank
+  cd mon-app-mobile
+  npx expo install @react-native-async-storage/async-storage
+  npm install axios
+  npx expo start --tunnel
+  ```
+- **Option B — Lancer directement le projet prêt dans `etape-6-react-native/` :**
+  ```bash
+  cd etape-6-react-native
+  npm install
+  cp .env.example .env
+  # (Optionnel) Ajoutez EXPO_PUBLIC_GEMINI_API_KEY=AIzaSy_votre_cle dans .env
+  npx expo start --tunnel
+  ```
+  Scannez le QR Code affiché dans le terminal avec **Expo Go**.
 
-Scannez le QR Code avec l'application **Expo Go** sur votre smartphone.
+#### 1. Code de persistance mobile dans `etape-6-react-native/storage.js`
 
-<details>
-<summary>Alternative : créer le projet Expo depuis zéro</summary>
-
-```bash
-npx create-expo-app@latest mon-app-mobile --template blank
-cd mon-app-mobile
-npx expo install @react-native-async-storage/async-storage
-npm install axios
-npx expo start --tunnel
-```
-
-</details>
-
-### 1. Code à insérer dans `storage.js` (`AsyncStorage`)
-
-```javascript
+```js
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const STORAGE_KEY = 'nuit_info_2026_mobile_tasks';
@@ -1042,9 +1008,9 @@ export async function saveTasks(tasks) {
 }
 ```
 
-### 2. Code à insérer dans `gemini.js` (Axios + Gemini)
+#### 2. Code d'appel Gemini mobile dans `etape-6-react-native/gemini.js`
 
-```javascript
+```js
 import axios from 'axios';
 
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1/interactions';
@@ -1111,304 +1077,19 @@ export async function suggestTasksWithGemini(goal) {
 }
 ```
 
-### 3. Code à insérer dans `App.js`
+#### 3. Écran principal dans `etape-6-react-native/App.js`
 
-<details open>
-<summary>Voir le code complet de <code>etape-6-react-native/App.js</code></summary>
+Consultez le fichier complet [`etape-6-react-native/App.js`](./etape-6-react-native/App.js) qui connecte `loadTasks()`, `saveTasks()`, `suggestTasksWithGemini()`, `<TextInput />` et `<FlatList />`.
 
-```jsx
-import { StatusBar } from 'expo-status-bar';
-import { useState, useEffect } from 'react';
-import {
-  StyleSheet,
-  Text,
-  View,
-  TextInput,
-  FlatList,
-  TouchableOpacity,
-  ActivityIndicator,
-  Alert,
-  SafeAreaView,
-} from 'react-native';
-import { loadTasks, saveTasks } from './storage';
-import { suggestTasksWithGemini } from './gemini';
+#### Test Mode Avion sur Smartphone
 
-export default function App() {
-  const [tasks, setTasks] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [title, setTitle] = useState('');
-  const [goal, setGoal] = useState('');
-  const [aiLoading, setAiLoading] = useState(false);
-  const [aiSuggestions, setAiSuggestions] = useState([]);
-
-  useEffect(() => {
-    async function init() {
-      const saved = await loadTasks();
-      setTasks(saved);
-      setLoading(false);
-    }
-    init();
-  }, []);
-
-  function updateTasks(nextTasks) {
-    setTasks(nextTasks);
-    saveTasks(nextTasks);
-  }
-
-  function handleAdd(text = title, category = 'Mobile') {
-    const clean = text.trim();
-    if (clean === '') return;
-
-    const newTask = {
-      id: Date.now(),
-      title: clean,
-      category,
-      isCompleted: false,
-    };
-
-    updateTasks([...tasks, newTask]);
-    if (text === title) setTitle('');
-  }
-
-  function handleToggle(id) {
-    const nextTasks = tasks.map((task) => {
-      if (task.id === id) {
-        return { ...task, isCompleted: !task.isCompleted };
-      }
-      return task;
-    });
-    updateTasks(nextTasks);
-  }
-
-  function handleDelete(id) {
-    const rest = tasks.filter((task) => task.id !== id);
-    updateTasks(rest);
-  }
-
-  async function handleAskGemini() {
-    if (goal.trim() === '') return;
-
-    setAiLoading(true);
-    try {
-      const data = await suggestTasksWithGemini(goal.trim());
-      setAiSuggestions(data.tasks || []);
-    } catch {
-      Alert.alert(
-        'Gemini indisponible',
-        'Vérifiez votre connexion Internet et votre clé EXPO_PUBLIC_GEMINI_API_KEY.'
-      );
-    }
-    setAiLoading(false);
-  }
-
-  function renderTask({ item }) {
-    return (
-      <View style={[styles.taskItem, item.isCompleted && styles.taskCompleted]}>
-        <TouchableOpacity
-          style={styles.taskLeft}
-          onPress={() => handleToggle(item.id)}
-          activeOpacity={0.7}
-        >
-          <View style={[styles.checkbox, item.isCompleted && styles.checkboxDone]}>
-            {item.isCompleted && <Text style={styles.checkmark}>✓</Text>}
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={[styles.taskText, item.isCompleted && styles.taskTextDone]}>
-              {item.title}
-            </Text>
-            <Text style={styles.category}>{item.category}</Text>
-          </View>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.deleteBtn} onPress={() => handleDelete(item.id)}>
-          <Text style={styles.deleteBtnText}>Suppr.</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
-
-  if (loading) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color="#1b365d" />
-        <Text style={styles.loadingText}>Chargement AsyncStorage...</Text>
-      </View>
-    );
-  }
-
-  return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar style="light" />
-
-      <View style={styles.header}>
-        <Text style={styles.title}>Nuit de l&apos;Info 2026 — Mobile</Text>
-        <Text style={styles.subtitle}>Expo React Native • Gemini AI • AsyncStorage</Text>
-      </View>
-
-      <View style={styles.banner}>
-        <Text style={styles.bannerText}>
-          Stockage local AsyncStorage actif — fonctionne en Mode Avion !
-        </Text>
-      </View>
-
-      <View style={styles.aiBox}>
-        <Text style={styles.aiTitle}>Assistant IA Google Gemini</Text>
-        <View style={styles.row}>
-          <TextInput
-            style={styles.input}
-            placeholder="Objectif à découper..."
-            value={goal}
-            onChangeText={setGoal}
-          />
-          <TouchableOpacity
-            style={styles.aiBtn}
-            onPress={handleAskGemini}
-            disabled={aiLoading}
-          >
-            <Text style={styles.btnText}>{aiLoading ? '...' : 'Gemini'}</Text>
-          </TouchableOpacity>
-        </View>
-
-        {aiSuggestions.map((item, idx) => (
-          <View key={idx} style={styles.suggestionRow}>
-            <Text style={styles.suggestionText} numberOfLines={2}>
-              [{item.category}] {item.title}
-            </Text>
-            <TouchableOpacity
-              style={styles.addSmallBtn}
-              onPress={() => {
-                handleAdd(item.title, item.category);
-                setAiSuggestions(aiSuggestions.filter((_, i) => i !== idx));
-              }}
-            >
-              <Text style={styles.btnText}>+ Ajouter</Text>
-            </TouchableOpacity>
-          </View>
-        ))}
-      </View>
-
-      <View style={styles.formRow}>
-        <TextInput
-          style={styles.input}
-          placeholder="Nouvelle tâche..."
-          value={title}
-          onChangeText={setTitle}
-          onSubmitEditing={() => handleAdd()}
-        />
-        <TouchableOpacity style={styles.primaryBtn} onPress={() => handleAdd()}>
-          <Text style={styles.btnText}>Ajouter</Text>
-        </TouchableOpacity>
-      </View>
-
-      <FlatList
-        data={tasks}
-        renderItem={renderTask}
-        keyExtractor={(item) => String(item.id)}
-        contentContainerStyle={styles.listContent}
-        ListEmptyComponent={<Text style={styles.emptyText}>Aucune tâche enregistrée.</Text>}
-      />
-
-      <Text style={styles.footer}>
-        {tasks.filter((t) => !t.isCompleted).length} tâche(s) restante(s) • AsyncStorage
-      </Text>
-    </SafeAreaView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f1f5f9' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#f1f5f9' },
-  loadingText: { marginTop: 10, color: '#475569' },
-  header: { backgroundColor: '#1b365d', padding: 18, paddingTop: 42 },
-  title: { fontSize: 20, fontWeight: '700', color: '#ffffff' },
-  subtitle: { fontSize: 12, color: '#cbd5e1', marginTop: 4 },
-  banner: { backgroundColor: '#fef3c7', paddingHorizontal: 14, paddingVertical: 9 },
-  bannerText: { color: '#92400e', fontSize: 12, fontWeight: '600' },
-  aiBox: {
-    margin: 14,
-    marginBottom: 8,
-    padding: 12,
-    backgroundColor: '#f5f3ff',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#ddd6fe',
-  },
-  aiTitle: { fontSize: 13, fontWeight: '700', color: '#4c1d95', marginBottom: 8 },
-  row: { flexDirection: 'row', gap: 8 },
-  formRow: { flexDirection: 'row', gap: 8, paddingHorizontal: 14, marginBottom: 10 },
-  input: {
-    flex: 1,
-    backgroundColor: '#ffffff',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderWidth: 1,
-    borderColor: '#cbd5e1',
-    fontSize: 14,
-  },
-  primaryBtn: { backgroundColor: '#1b365d', justifyContent: 'center', paddingHorizontal: 14, borderRadius: 8 },
-  aiBtn: { backgroundColor: '#6d28d9', justifyContent: 'center', paddingHorizontal: 14, borderRadius: 8 },
-  addSmallBtn: { backgroundColor: '#1b365d', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 6 },
-  btnText: { color: '#ffffff', fontWeight: '600', fontSize: 13 },
-  suggestionRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-    marginTop: 8,
-    backgroundColor: '#ffffff',
-    padding: 8,
-    borderRadius: 8,
-  },
-  suggestionText: { flex: 1, fontSize: 12, color: '#1e293b' },
-  listContent: { paddingHorizontal: 14, paddingBottom: 16 },
-  taskItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#ffffff',
-    padding: 12,
-    borderRadius: 10,
-    marginBottom: 8,
-    borderWidth: 1,
-    borderColor: '#e2e8f0',
-  },
-  taskCompleted: { backgroundColor: '#f0fdf4', borderColor: '#bbf7d0' },
-  taskLeft: { flexDirection: 'row', alignItems: 'center', flex: 1 },
-  checkbox: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    borderWidth: 2,
-    borderColor: '#1b365d',
-    marginRight: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  checkboxDone: { backgroundColor: '#15803d', borderColor: '#15803d' },
-  checkmark: { color: '#ffffff', fontWeight: '700', fontSize: 13 },
-  taskText: { fontSize: 14, color: '#0f172a' },
-  taskTextDone: { textDecorationLine: 'line-through', color: '#64748b' },
-  category: { fontSize: 11, color: '#475569', marginTop: 2 },
-  deleteBtn: { backgroundColor: '#fee2e2', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 6 },
-  deleteBtnText: { color: '#b91c1c', fontSize: 12, fontWeight: '600' },
-  emptyText: { textAlign: 'center', color: '#64748b', marginTop: 32 },
-  footer: { textAlign: 'center', fontSize: 11, color: '#64748b', padding: 10 },
-});
-```
-
-</details>
-
-### 🧪 Test Mode Avion sur smartphone
 1. Ajoutez et cochez quelques tâches dans Expo Go.
-2. Activez le **Mode Avion** sur votre smartphone.
-3. Fermez complètement l'application puis rouvrez-la : **toutes vos tâches sont intactes** grâce à `AsyncStorage` !
+2. Activez le **Mode Avion** sur votre téléphone.
+3. Fermez complètement Expo Go puis relancez l'application : **vos tâches sont restaurées automatiquement depuis `AsyncStorage`**.
 
 ---
 
-## 🔒 Sécurité & bonnes pratiques
-- Ne committez **jamais** votre fichier `.env` contenant votre clé API Gemini (il est déjà exclu dans `.gitignore`).
-- En production réelle, faites transiter les appels API IA par un serveur ou une fonction serverless afin de ne jamais exposer votre clé dans le navigateur.
+## Sécurité & Bonnes pratiques
 
----
-
-*Bonne Nuit de l'Info 2026 à toutes les équipes de l'ISITCOM Sousse !*
+- **Ne committez jamais votre fichier `.env`** (il est exclu via `.gitignore`). Partagez uniquement `.env.example`.
+- En production réelle (après la Nuit de l'Info), placez votre clé API Google Gemini sur un petit proxy serveur ou une Cloud Function plutôt que dans le bundle client.
